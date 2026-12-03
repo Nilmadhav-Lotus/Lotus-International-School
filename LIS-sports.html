@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sports - Lotus International School™</title>
+  <style>
+    /* Base Styles */
+    body {
+      background-color: #E8F5E9; /* Soft Mint Green */
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Header Section */
+    .header-container {
+      width: 100%;
+      background-color: #FFFFFF;
+      padding: 25px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #1E3D59;
+      margin: 0;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    hr {
+      width: 50%;
+      height: 3px;
+      background-color: #D84315;
+      border: none;
+      margin: 12px auto;
+    }
+
+    h2 {
+      color: #555;
+      font-weight: 300;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    /* Circular Orbit Layout Container */
+    .orbit-container {
+      position: relative;
+      width: 520px;
+      height: 520px;
+      margin: 40px auto;
+      border-radius: 50%;
+    }
+
+    /* Center Featured Card (Self Defense) */
+    .center-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 160px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      border: 4px solid #D84315;
+      z-index: 10;
+    }
+
+    .center-card .sports-icon {
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+    }
+
+    .center-card h3 {
+      color: #1E3D59;
+      font-size: 0.95rem;
+      margin: 0 0 4px 0;
+    }
+
+    .center-card p {
+      color: #555;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Orbiting Small Cards */
+    .sports-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      margin: -50px;
+      background-color: #FFFFFF;
+      padding: 8px;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #1E3D59;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      
+      --total: 10;
+      --radius: 200px;
+      --angle: calc(360deg / var(--total) * var(--i));
+      transform: rotate(var(--angle)) translateY(var(--radius)) rotate(calc(-1 * var(--angle)));
+    }
+
+    .sports-card:hover {
+      transform: rotate(var(--angle)) translateY(var(--radius)) rotate(calc(-1 * var(--angle))) scale(1.1);
+      border-color: #D84315;
+      z-index: 5;
+    }
+
+    .sports-icon {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+    }
+
+    .sports-card h3 {
+      color: #1E3D59;
+      font-size: 0.75rem;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .sports-card p {
+      display: none; 
+    }
+
+    /* Bottom Navigation Button */
+    .nav-back-container {
+      margin: 10px 0 30px 0;
+      text-align: center;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background-color: #1E3D59;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background-color: #D84315;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive layout fallback for mobile screens */
+    @media (max-width: 600px) {
+      .orbit-container {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin: 20px 0;
+      }
+      .center-card, .sports-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 90%;
+        max-width: 280px;
+        height: auto;
+        border-radius: 10px;
+        margin: 0;
+        padding: 15px;
+      }
+      .sports-card p {
+        display: block;
+        font-size: 0.85rem;
+        color: #555;
+        margin-top: 5px;
+      }
+      .sports-card:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Footer CSS */
+    .nis-footer {
+      width: 100%;
+      text-align: center; 
+      padding: 25px 0; 
+      background-color: #fff; 
+      border-top: 1px solid #eee; 
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+    .school-bold { 
+      color: #1E3D59; 
+      font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-container">
+    <h1>Lotus International School</h1>
+    <hr>
+    <h2>🏆 Sports & Athletics</h2>
+  </div>
+
+  <!-- Circular Orbit Layout Container -->
+  <div class="orbit-container">
+    
+    <!-- Center Featured Focus -->
+    <div class="center-card">
+      <div class="sports-icon">🛡️</div>
+      <h3>Self Defense</h3>
+      <p>Empowering tactical training focused on safety, awareness, and discipline.</p>
+    </div>
+
+    <!-- Orbiting Items -->
+    <div class="sports-card" style="--i: 0;">
+      <div class="sports-icon">⚽</div>
+      <h3>Football</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 1;">
+      <div class="sports-icon">🏀</div>
+      <h3>Basketball</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 2;">
+      <div class="sports-icon">🏏</div>
+      <h3>Cricket</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 3;">
+      <div class="sports-icon">🏸</div>
+      <h3>Badminton</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 4;">
+      <div class="sports-icon">🏐</div>
+      <h3>Volleyball</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 5;">
+      <div class="sports-icon">🎾</div>
+      <h3>Tennis</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 6;">
+      <div class="sports-icon">🏓</div>
+      <h3>Table Tennis</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 7;">
+      <div class="sports-icon">🎯</div>
+      <h3>Carrom</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 8;">
+      <div class="sports-icon">👟</div>
+      <h3>Athletics</h3>
+    </div>
+
+    <div class="sports-card" style="--i: 9;">
+      <div class="sports-icon">♟️</div>
+      <h3>Chess</h3>
+    </div>
+
+  </div>
+
+  <!-- Bottom Home Button -->
+  <div class="nav-back-container">
+    <a href="/" class="btn-back">← Back to Home Page</a>
+  </div>
+
+  <footer class="nis-footer">
+    <div>&copy; 2026 <span class="school-bold">Lotus International School</span>. All rights reserved.</div>
+    <div style="font-size: 0.75rem; color: #999; margin-top: 6px;">Designed & Developed for LIS Academic Management</div>
+  </footer>
+
+</body>
+</html>
